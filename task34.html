@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Role Based Access Control</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            padding:30px;
+            text-align:center;
+        }
+
+        .container{
+            background:white;
+            max-width:400px;
+            margin:auto;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            box-sizing:border-box;
+        }
+
+        button{
+            padding:10px 20px;
+            cursor:pointer;
+        }
+
+        #dashboard{
+            display:none;
+        }
+
+        .admin-panel{
+            color:red;
+            font-weight:bold;
+        }
+
+        .user-panel{
+            color:green;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="login">
+        <h2>Login</h2>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="message"></p>
+    </div>
+
+    <div id="dashboard">
+        <h2>Dashboard</h2>
+
+        <p id="roleText"></p>
+
+        <div id="adminContent" class="admin-panel">
+            <h3>Admin Access</h3>
+            <p>Manage Users</p>
+            <p>View Reports</p>
+            <p>Delete Records</p>
+        </div>
+
+        <div id="userContent" class="user-panel">
+            <h3>User Access</h3>
+            <p>View Profile</p>
+            <p>Update Profile</p>
+        </div>
+
+        <button onclick="logout()">Logout</button>
+    </div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let username =
+        document.getElementById("username").value;
+
+    let password =
+        document.getElementById("password").value;
+
+    if(username === "admin" &&
+       password === "admin123"){
+
+        showDashboard("Admin");
+
+    }else if(username === "user" &&
+             password === "user123"){
+
+        showDashboard("User");
+
+    }else{
+
+        document.getElementById("message").innerHTML =
+        "Invalid Credentials";
+    }
+}
+
+function showDashboard(role){
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+
+    document.getElementById("roleText").innerHTML =
+    "Logged in as: " + role;
+
+    if(role === "Admin"){
+        document.getElementById("adminContent").style.display="block";
+        document.getElementById("userContent").style.display="none";
+    }else{
+        document.getElementById("adminContent").style.display="none";
+        document.getElementById("userContent").style.display="block";
+    }
+}
+
+function logout(){
+
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("login").style.display="block";
+}
+
+</script>
+
+</body>
+</html>

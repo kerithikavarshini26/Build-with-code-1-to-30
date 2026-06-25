@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Slider</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f4f4f4;
+}
+
+.slider{
+    width:800px;
+    max-width:90%;
+    height:400px;
+    overflow:hidden;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.slides{
+    display:flex;
+    width:300%;
+    animation:slide 9s infinite;
+}
+
+.slides img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+@keyframes slide{
+    0%, 30%{
+        transform:translateX(0);
+    }
+    33%, 63%{
+        transform:translateX(-100%);
+    }
+    66%, 100%{
+        transform:translateX(-200%);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="slider">
+    <div class="slides">
+        <img src="https://picsum.photos/id/1015/800/400" alt="Slide 1">
+        <img src="https://picsum.photos/id/1016/800/400" alt="Slide 2">
+        <img src="https://picsum.photos/id/1018/800/400" alt="Slide 3">
+    </div>
+</div>
+
+</body>
+</html>

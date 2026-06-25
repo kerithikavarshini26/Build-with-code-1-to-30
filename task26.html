@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Gateway</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:420px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.tabs{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.tab{
+    flex:1;
+    text-align:center;
+    padding:10px;
+    cursor:pointer;
+    background:#eee;
+    margin:0 5px;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.tab.active{
+    background:#3498db;
+    color:white;
+}
+
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#219150;
+}
+
+.success{
+    display:none;
+    text-align:center;
+    padding:15px;
+    background:#d4edda;
+    color:#155724;
+    margin-top:15px;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Payment Gateway</h2>
+
+    <div class="tabs">
+        <div class="tab active" onclick="openTab('card')">Card</div>
+        <div class="tab" onclick="openTab('upi')">UPI</div>
+        <div class="tab" onclick="openTab('cod')">COD</div>
+    </div>
+
+    <!-- Card Payment -->
+    <div id="card" class="form active">
+        <input type="text" placeholder="Card Number" id="cardNumber">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="text" placeholder="Expiry Date (MM/YY)">
+        <input type="text" placeholder="CVV">
+        <button onclick="pay()">Pay Now</button>
+    </div>
+
+    <!-- UPI Payment -->
+    <div id="upi" class="form">
+        <input type="text" placeholder="Enter UPI ID">
+        <button onclick="pay()">Pay Now</button>
+    </div>
+
+    <!-- COD -->
+    <div id="cod" class="form">
+        <p>Cash on Delivery selected.</p>
+        <button onclick="pay()">Confirm Order</button>
+    </div>
+
+    <div id="success" class="success">
+        Payment Successful ✔ Order Placed!
+    </div>
+
+</div>
+
+<script>
+function openTab(tab){
+    let forms = document.querySelectorAll(".form");
+    let tabs = document.querySelectorAll(".tab");
+
+    forms.forEach(f => f.classList.remove("active"));
+    tabs.forEach(t => t.classList.remove("active"));
+
+    document.getElementById(tab).classList.add("active");
+    event.target.classList.add("active");
+}
+
+function pay(){
+    document.getElementById("success").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Management</title>
+</head>
+<body>
+
+<h2>Session Management</h2>
+
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+
+<p id="status">Not Logged In</p>
+
+<script>
+
+function login() {
+    sessionStorage.setItem("user", "Admin");
+    document.getElementById("status").innerHTML =
+    "Logged In as Admin";
+}
+
+function logout() {
+    sessionStorage.removeItem("user");
+    document.getElementById("status").innerHTML =
+    "Logged Out";
+}
+
+</script>
+
+</body>
+</html>

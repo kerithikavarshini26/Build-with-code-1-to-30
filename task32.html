@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Management System</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            padding:20px;
+        }
+
+        .container{
+            max-width:600px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            margin:10px 0;
+        }
+
+        ul{
+            list-style:none;
+            padding:0;
+        }
+
+        li{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#eee;
+            padding:10px;
+            margin:5px 0;
+            border-radius:5px;
+        }
+
+        button{
+            background:red;
+            color:white;
+            border:none;
+            padding:5px 10px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            opacity:0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>File Management System</h2>
+
+    <input type="file" id="fileInput" multiple>
+    <button onclick="uploadFiles()">Upload</button>
+
+    <h3>Uploaded Files</h3>
+    <ul id="fileList"></ul>
+</div>
+
+<script>
+function uploadFiles(){
+    let input = document.getElementById("fileInput");
+    let fileList = document.getElementById("fileList");
+
+    for(let i=0; i<input.files.length; i++){
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            ${input.files[i].name}
+            <button onclick="this.parentElement.remove()">
+                Delete
+            </button>
+        `;
+
+        fileList.appendChild(li);
+    }
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

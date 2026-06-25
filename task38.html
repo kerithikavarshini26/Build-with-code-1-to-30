@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Django Student Management</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+
+button{
+    padding:10px 15px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.student{
+    border:1px solid #ddd;
+    margin-top:10px;
+    padding:10px;
+    border-radius:5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Django Student Management System</h1>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="text" id="course" placeholder="Course">
+
+<button onclick="addStudent()">
+Add Student
+</button>
+
+<div id="studentList"></div>
+
+</div>
+
+<script>
+
+let students=[];
+
+function addStudent(){
+
+    let name=document.getElementById("name").value;
+    let course=document.getElementById("course").value;
+
+    if(name==="" || course===""){
+        alert("Fill all fields");
+        return;
+    }
+
+    students.push({
+        id:students.length+1,
+        name:name,
+        course:course
+    });
+
+    document.getElementById("name").value="";
+    document.getElementById("course").value="";
+
+    displayStudents();
+}
+
+function deleteStudent(id){
+
+    students=students.filter(
+        student => student.id !== id
+    );
+
+    displayStudents();
+}
+
+function displayStudents(){
+
+    let output="";
+
+    students.forEach(student => {
+
+        output += `
+        <div class="student">
+            <h3>${student.name}</h3>
+            <p>ID: ${student.id}</p>
+            <p>Course: ${student.course}</p>
+
+            <button onclick="deleteStudent(${student.id})">
+            Delete
+            </button>
+        </div>
+        `;
+    });
+
+    document.getElementById("studentList").innerHTML=output;
+}
+</script>
+
+</body>
+</html>

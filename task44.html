@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JWT Authentication</title>
+</head>
+<body>
+
+<h2>JWT Authentication</h2>
+
+<button onclick="generateToken()">Generate Token</button>
+
+<p id="token"></p>
+
+<script>
+function generateToken() {
+
+let jwt =
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo.signature";
+
+document.getElementById("token").innerHTML = jwt;
+
+}
+</script>
+
+</body>
+</html>

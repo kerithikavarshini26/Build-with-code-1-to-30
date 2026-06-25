@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testimonial Section</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:40px;
+}
+
+.testimonials{
+    text-align:center;
+}
+
+.testimonials h2{
+    margin-bottom:30px;
+    color:#333;
+}
+
+.testimonial-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#fff;
+    width:300px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#555;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#222;
+}
+
+.card span{
+    color:#777;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+    .testimonial-container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+<body>
+
+<section class="testimonials">
+    <h2>What Our Clients Say</h2>
+
+    <div class="testimonial-container">
+
+        <div class="card">
+            <img src="https://via.placeholder.com/80" alt="Client">
+            <p>"Excellent service and professional team. Highly recommended!"</p>
+            <h3>John Smith</h3>
+            <span>Web Developer</span>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/80" alt="Client">
+            <p>"Amazing experience. The project was delivered on time."</p>
+            <h3>Sarah Johnson</h3>
+            <span>UI Designer</span>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/80" alt="Client">
+            <p>"Great support and quality work. Will work again."</p>
+            <h3>Michael Lee</h3>
+            <span>Business Owner</span>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

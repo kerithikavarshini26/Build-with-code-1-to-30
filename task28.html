@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Box</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f4f4f4;
+}
+
+.search-box{
+    display:flex;
+}
+
+.search-box input{
+    width:300px;
+    padding:12px;
+    border:2px solid #007bff;
+    border-radius:5px 0 0 5px;
+    outline:none;
+}
+
+.search-box button{
+    padding:12px 20px;
+    border:none;
+    background:#007bff;
+    color:white;
+    cursor:pointer;
+    border-radius:0 5px 5px 0;
+}
+
+.search-box button:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="search-box">
+    <input type="text" placeholder="Search here...">
+    <button>Search</button>
+</div>
+
+</body>
+</html>

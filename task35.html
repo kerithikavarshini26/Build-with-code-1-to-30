@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>REST API Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        #result {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student REST API</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="course" placeholder="Course">
+
+    <button onclick="addStudent()">Add Student</button>
+    <button onclick="getStudents()">Get Students</button>
+
+    <div id="result"></div>
+
+    <script>
+        const apiUrl = "http://localhost:3000/students";
+
+        // GET
+        async function getStudents() {
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            document.getElementById("result").innerHTML =
+                JSON.stringify(data, null, 2);
+        }
+
+        // POST
+        async function addStudent() {
+            const name = document.getElementById("name").value;
+            const course = document.getElementById("course").value;
+
+            await fetch(apiUrl, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    course: course
+                })
+            });
+
+            alert("Student Added");
+            getStudents();
+        }
+    </script>
+
+</body>
+</html>

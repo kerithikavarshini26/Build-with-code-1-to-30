@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD Operation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h2>CRUD Operation</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<button onclick="createData()">Add</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+let data = [];
+let id = 1;
+
+function createData() {
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+        alert("Enter a name");
+        return;
+    }
+
+    data.push({ id: id++, name: name });
+    document.getElementById("name").value = "";
+    readData();
+}
+
+function readData() {
+    let rows = "";
+
+    data.forEach(item => {
+        rows += `
+        <tr>
+            <td>${item.id}</td>
+            <td>${item.name}</td>
+            <td>
+                <button onclick="updateData(${item.id})">Edit</button>
+                <button onclick="deleteData(${item.id})">Delete</button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("tableBody").innerHTML = rows;
+}
+
+function updateData(id) {
+    let item = data.find(x => x.id === id);
+
+    let newName = prompt("Enter New Name", item.name);
+
+    if (newName) {
+        item.name = newName;
+        readData();
+    }
+}
+
+function deleteData(id) {
+    data = data.filter(item => item.id !== id);
+    readData();
+}
+</script>
+
+</body>
+</html>

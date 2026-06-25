@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload System</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+
+        .container{
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input{
+            margin: 15px 0;
+        }
+
+        img{
+            max-width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Image Upload System</h2>
+
+    <input type="file" id="imageInput" accept="image/*">
+
+    <br>
+
+    <img id="preview" alt="Image Preview">
+</div>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if(file){
+        const reader = new FileReader();
+
+        reader.addEventListener("load", function() {
+            preview.src = this.result;
+            preview.style.display = "block";
+        });
+
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>

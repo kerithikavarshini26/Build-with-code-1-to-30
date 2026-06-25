@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Filter and Sorting</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.controls{
+    margin-bottom: 20px;
+}
+
+input, select{
+    padding: 10px;
+    margin-right: 10px;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+li{
+    background: #f4f4f4;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Product List</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Search product...">
+
+    <select id="sort">
+        <option value="asc">Sort A-Z</option>
+        <option value="desc">Sort Z-A</option>
+    </select>
+</div>
+
+<ul id="productList"></ul>
+
+<script>
+const products = [
+    "Laptop",
+    "Mobile",
+    "Keyboard",
+    "Mouse",
+    "Monitor",
+    "Printer"
+];
+
+const list = document.getElementById("productList");
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+
+function displayProducts() {
+    let filtered = products.filter(product =>
+        product.toLowerCase().includes(search.value.toLowerCase())
+    );
+
+    filtered.sort((a, b) => {
+        return sort.value === "asc"
+            ? a.localeCompare(b)
+            : b.localeCompare(a);
+    });
+
+    list.innerHTML = "";
+
+    filtered.forEach(product => {
+        let li = document.createElement("li");
+        li.textContent = product;
+        list.appendChild(li);
+    });
+}
+
+search.addEventListener("input", displayProducts);
+sort.addEventListener("change", displayProducts);
+
+displayProducts();
+</script>
+
+</body>
+</html>

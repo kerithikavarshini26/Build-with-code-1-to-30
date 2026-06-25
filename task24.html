@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Header */
+header{
+    background:#2c3e50;
+    color:white;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart-count{
+    background:red;
+    padding:5px 10px;
+    border-radius:50%;
+}
+
+/* Products */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.product{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product h3{
+    margin:10px 0;
+}
+
+.product button{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.product button:hover{
+    background:#2980b9;
+}
+
+/* Cart */
+.cart{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+}
+
+.remove{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>My Shop</h2>
+    <div>Cart: <span id="cartCount" class="cart-count">0</span></div>
+</header>
+
+<div class="container">
+
+    <div class="product">
+        <h3>T-Shirt</h3>
+        <p>₹500</p>
+        <button onclick="addToCart('T-Shirt', 500)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Shoes</h3>
+        <p>₹1200</p>
+        <button onclick="addToCart('Shoes', 1200)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <h3>Watch</h3>
+        <p>₹2000</p>
+        <button onclick="addToCart('Watch', 2000)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div class="cart">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+    cart.push({name, price});
+    updateCart();
+}
+
+function removeItem(index){
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart(){
+
+    let cartItems = document.getElementById("cartItems");
+    let cartCount = document.getElementById("cartCount");
+    let totalPrice = document.getElementById("total");
+
+    cartItems.innerHTML = "";
+    total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name} - ₹${item.price}</span>
+                <button class="remove" onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    cartCount.innerText = cart.length;
+    totalPrice.innerText = total;
+}
+</script>
+
+</body>
+</html>
